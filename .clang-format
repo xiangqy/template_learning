@@ -1,0 +1,610 @@
+﻿---
+# clang-format style for C++ projects under this workspace.
+# 这个文件会被子目录中的 C/C++ 工程自动向上查找并应用。
+# 重点规则：2 空格缩进、80 列宽、Google-like 紧凑大括号、指针引用靠左。
+Language:        Cpp
+# public/private/protected 相对类体缩进 1 格，保持访问控制标签更醒目。
+AccessModifierOffset: -2
+# 函数调用、声明、初始化列表在左括号后换行时的对齐方式。
+AlignAfterOpenBracket: Align
+# 是否对齐结构体数组初始化中的列。
+AlignArrayOfStructures: None
+# 控制连续赋值语句是否按等号对齐。
+AlignConsecutiveAssignments:
+  # 是否启用当前分组规则。
+  Enabled:         false
+  # 当前对齐规则是否跨越空行生效。
+  AcrossEmptyLines: false
+  # 当前对齐规则是否跨越注释生效。
+  AcrossComments:  false
+  # 是否对复合赋值或复合声明也应用对齐。
+  AlignCompound:   false
+  # 是否对函数声明相关部分应用对齐。
+  AlignFunctionDeclarations: false
+  # 是否对函数指针声明应用对齐。
+  AlignFunctionPointers: false
+  # 对齐操作符时是否填充额外空格。
+  PadOperators:    true
+# 控制连续位域声明是否对齐。
+AlignConsecutiveBitFields:
+  # 是否启用当前分组规则。
+  Enabled:         false
+  # 当前对齐规则是否跨越空行生效。
+  AcrossEmptyLines: false
+  # 当前对齐规则是否跨越注释生效。
+  AcrossComments:  false
+  # 是否对复合赋值或复合声明也应用对齐。
+  AlignCompound:   false
+  # 是否对函数声明相关部分应用对齐。
+  AlignFunctionDeclarations: false
+  # 是否对函数指针声明应用对齐。
+  AlignFunctionPointers: false
+  # 对齐操作符时是否填充额外空格。
+  PadOperators:    false
+# 控制连续变量或函数声明是否按名称/类型对齐。
+AlignConsecutiveDeclarations:
+  # 是否启用当前分组规则。
+  Enabled:         false
+  # 当前对齐规则是否跨越空行生效。
+  AcrossEmptyLines: false
+  # 当前对齐规则是否跨越注释生效。
+  AcrossComments:  false
+  # 是否对复合赋值或复合声明也应用对齐。
+  AlignCompound:   false
+  # 是否对函数声明相关部分应用对齐。
+  AlignFunctionDeclarations: true
+  # 是否对函数指针声明应用对齐。
+  AlignFunctionPointers: false
+  # 对齐操作符时是否填充额外空格。
+  PadOperators:    false
+# 控制连续宏定义是否对齐。
+AlignConsecutiveMacros:
+  # 是否启用当前分组规则。
+  Enabled:         false
+  # 当前对齐规则是否跨越空行生效。
+  AcrossEmptyLines: false
+  # 当前对齐规则是否跨越注释生效。
+  AcrossComments:  false
+  # 是否对复合赋值或复合声明也应用对齐。
+  AlignCompound:   false
+  # 是否对函数声明相关部分应用对齐。
+  AlignFunctionDeclarations: false
+  # 是否对函数指针声明应用对齐。
+  AlignFunctionPointers: false
+  # 对齐操作符时是否填充额外空格。
+  PadOperators:    false
+# 控制短 case 语句中的箭头或冒号是否对齐。
+AlignConsecutiveShortCaseStatements:
+  # 是否启用当前分组规则。
+  Enabled:         false
+  # 当前对齐规则是否跨越空行生效。
+  AcrossEmptyLines: false
+  # 当前对齐规则是否跨越注释生效。
+  AcrossComments:  false
+  # 是否对齐 case 表达式中的箭头。
+  AlignCaseArrows: false
+  # 是否对齐 case 表达式中的冒号。
+  AlignCaseColons: false
+# TableGen 专用：控制 breaking DAG 参数冒号对齐。
+AlignConsecutiveTableGenBreakingDAGArgColons:
+  # 是否启用当前分组规则。
+  Enabled:         false
+  # 当前对齐规则是否跨越空行生效。
+  AcrossEmptyLines: false
+  # 当前对齐规则是否跨越注释生效。
+  AcrossComments:  false
+  # 是否对复合赋值或复合声明也应用对齐。
+  AlignCompound:   false
+  # 是否对函数声明相关部分应用对齐。
+  AlignFunctionDeclarations: false
+  # 是否对函数指针声明应用对齐。
+  AlignFunctionPointers: false
+  # 对齐操作符时是否填充额外空格。
+  PadOperators:    false
+# TableGen 专用：控制条件操作符冒号对齐。
+AlignConsecutiveTableGenCondOperatorColons:
+  # 是否启用当前分组规则。
+  Enabled:         false
+  # 当前对齐规则是否跨越空行生效。
+  AcrossEmptyLines: false
+  # 当前对齐规则是否跨越注释生效。
+  AcrossComments:  false
+  # 是否对复合赋值或复合声明也应用对齐。
+  AlignCompound:   false
+  # 是否对函数声明相关部分应用对齐。
+  AlignFunctionDeclarations: false
+  # 是否对函数指针声明应用对齐。
+  AlignFunctionPointers: false
+  # 对齐操作符时是否填充额外空格。
+  PadOperators:    false
+# TableGen 专用：控制定义冒号对齐。
+AlignConsecutiveTableGenDefinitionColons:
+  # 是否启用当前分组规则。
+  Enabled:         false
+  # 当前对齐规则是否跨越空行生效。
+  AcrossEmptyLines: false
+  # 当前对齐规则是否跨越注释生效。
+  AcrossComments:  false
+  # 是否对复合赋值或复合声明也应用对齐。
+  AlignCompound:   false
+  # 是否对函数声明相关部分应用对齐。
+  AlignFunctionDeclarations: false
+  # 是否对函数指针声明应用对齐。
+  AlignFunctionPointers: false
+  # 对齐操作符时是否填充额外空格。
+  PadOperators:    false
+# 控制宏或反斜杠续行的对齐方式。
+AlignEscapedNewlines: Left
+# 控制多行二元表达式中操作数的对齐方式。
+AlignOperands:   Align
+# 控制行尾注释是否跨行对齐。
+AlignTrailingComments:
+  # 当前子规则的模式类型。
+  Kind:            Always
+  # 行尾注释对齐可跨越的空行数量。
+  OverEmptyLines:  0
+# 函数调用参数换行时，是否允许所有参数统一放到下一行。
+AllowAllArgumentsOnNextLine: true
+# 函数声明参数换行时，是否允许所有参数统一放到下一行。
+AllowAllParametersOfDeclarationOnNextLine: true
+# 控制 noexcept 前是否允许断行。
+AllowBreakBeforeNoexceptSpecifier: Never
+# 短代码块是否允许保持在单行。
+AllowShortBlocksOnASingleLine: Never
+# 短 case 表达式是否允许保持在单行。
+AllowShortCaseExpressionOnASingleLine: true
+# 短 case 标签是否允许和语句放在同一行。
+AllowShortCaseLabelsOnASingleLine: false
+# C++20 requires 中的短 compound requirement 是否允许单行。
+AllowShortCompoundRequirementOnASingleLine: true
+# 短 enum 是否允许保持在单行。
+AllowShortEnumsOnASingleLine: true
+# 简短函数允许保持单行，适合模板练习中的小型工具函数。
+AllowShortFunctionsOnASingleLine: All
+# 短 if 语句是否允许保持在单行。
+AllowShortIfStatementsOnASingleLine: WithoutElse
+# 短 lambda 是否允许保持在单行。
+AllowShortLambdasOnASingleLine: All
+# 短循环是否允许保持在单行。
+AllowShortLoopsOnASingleLine: true
+# 空或短 namespace 是否允许保持在单行。
+AllowShortNamespacesOnASingleLine: false
+# 函数定义返回类型后是否强制换行。
+AlwaysBreakAfterDefinitionReturnType: None
+# 多行字符串前是否强制换行。
+AlwaysBreakBeforeMultilineStrings: true
+# 把这些宏当作属性处理，避免格式化误判。
+AttributeMacros:
+  - __capability
+# 函数调用参数是否尽量塞进同一行。
+BinPackArguments: true
+# 函数声明参数是否尽量塞进同一行。
+BinPackParameters: BinPack
+# 位域冒号左右的空格规则。
+BitFieldColonSpacing: Both
+# 细粒度控制各种语法结构的大括号换行方式。
+BraceWrapping:
+  # case 标签之后的大括号是否换行。
+  AfterCaseLabel:  false
+  # class 之后的大括号是否换行。
+  AfterClass:      false
+  # if/for/while 等控制语句后大括号是否换行。
+  AfterControlStatement: Never
+  # enum 之后的大括号是否换行。
+  AfterEnum:       false
+  # extern block 之后的大括号是否换行。
+  AfterExternBlock: false
+  # 函数之后的大括号是否换行。
+  AfterFunction:   false
+  # namespace 之后的大括号是否换行。
+  AfterNamespace:  false
+  # Objective-C 声明后大括号是否换行。
+  AfterObjCDeclaration: false
+  # struct 之后的大括号是否换行。
+  AfterStruct:     false
+  # union 之后的大括号是否换行。
+  AfterUnion:      false
+  # catch 前的大括号/换行策略。
+  BeforeCatch:     false
+  # else 前的大括号/换行策略。
+  BeforeElse:      false
+  # lambda 函数体前是否换行。
+  BeforeLambdaBody: false
+  # do-while 的 while 前换行策略。
+  BeforeWhile:     false
+  # 大括号自身是否额外缩进。
+  IndentBraces:    false
+  # 空函数体是否拆成多行。
+  SplitEmptyFunction: true
+  # 空 class/struct/union 是否拆成多行。
+  SplitEmptyRecord: true
+  # 空 namespace 是否拆成多行。
+  SplitEmptyNamespace: true
+# 相邻字符串字面量是否允许拆分换行。
+BreakAdjacentStringLiterals: true
+# 属性后是否换行。
+BreakAfterAttributes: Leave
+# Java 专用：字段注解后是否换行。
+BreakAfterJavaFieldAnnotations: false
+# 函数声明返回类型后是否换行。
+BreakAfterReturnType: None
+# 数组或列表初始化在特定语言中的换行策略。
+BreakArrays:     true
+# 二元操作符换行时，操作符放在行首还是行尾。
+BreakBeforeBinaryOperators: None
+# C++20 concept 声明前是否换行。
+BreakBeforeConceptDeclarations: Always
+# 总体大括号风格，例如 Attach、Allman 等。
+BreakBeforeBraces: Attach
+# inline asm 冒号前的换行策略。
+BreakBeforeInlineASMColon: OnlyMultiline
+# 三目运算符换行时 ? 和 : 是否放到下一行前面。
+BreakBeforeTernaryOperators: true
+# 控制二元运算表达式是否以及如何断行。
+BreakBinaryOperations: Never
+# 构造函数初始化列表的换行位置。
+BreakConstructorInitializers: BeforeColon
+# 函数定义参数列表是否优先换行。
+BreakFunctionDefinitionParameters: false
+# 继承列表的换行位置。
+BreakInheritanceList: BeforeColon
+# 过长字符串字面量是否允许自动拆分。
+BreakStringLiterals: true
+# template <...> 与声明分行，模板代码更容易扫描。
+BreakTemplateDeclarations: Yes
+# 单行最大宽度，超过后 clang-format 会尝试自动换行。
+ColumnLimit:     80
+# 匹配这些正则的注释会被当作特殊 pragma 保持。
+CommentPragmas:  '^ IWYU pragma:'
+# 嵌套 namespace 是否压缩到一行。
+CompactNamespaces: false
+# 构造函数初始化列表的缩进宽度。
+ConstructorInitializerIndentWidth: 4
+# 续行缩进宽度。
+ContinuationIndentWidth: 4
+# 是否使用 C++11 风格处理花括号初始化列表。
+Cpp11BracedListStyle: true
+# 是否从现有代码推断指针/引用对齐习惯。
+DerivePointerAlignment: true
+# 是否整体禁用格式化。
+DisableFormat:   false
+# 访问控制标签后是否插入空行。
+EmptyLineAfterAccessModifier: Never
+# 访问控制标签前是否插入空行。
+EmptyLineBeforeAccessModifier: LogicalBlock
+# 是否实验性地自动推断参数打包风格。
+ExperimentalAutoDetectBinPacking: false
+# 是否自动修正 namespace 结尾注释。
+FixNamespaceComments: true
+# 把这些宏识别为 foreach 类循环，按循环语句格式化。
+ForEachMacros:
+  - foreach
+  - Q_FOREACH
+  - BOOST_FOREACH
+# 把这些宏识别为 if 类语句，按条件语句格式化。
+IfMacros:
+  - KJ_IF_MAYBE
+# include 会按类别重新分组并排序。
+IncludeBlocks:   Regroup
+# include 分类和排序优先级。
+IncludeCategories:
+  # include 或格式识别用正则。
+  - Regex:           '^<ext/.*\.h>'
+    # include 分类优先级，数字越小越靠前。
+    Priority:        2
+    # 同一分类中的排序优先级。
+    SortPriority:    0
+    # 匹配或排序时是否区分大小写。
+    CaseSensitive:   false
+  # include 或格式识别用正则。
+  - Regex:           '^<.*\.h>'
+    # include 分类优先级，数字越小越靠前。
+    Priority:        1
+    # 同一分类中的排序优先级。
+    SortPriority:    0
+    # 匹配或排序时是否区分大小写。
+    CaseSensitive:   false
+  # include 或格式识别用正则。
+  - Regex:           '^<.*'
+    # include 分类优先级，数字越小越靠前。
+    Priority:        2
+    # 同一分类中的排序优先级。
+    SortPriority:    0
+    # 匹配或排序时是否区分大小写。
+    CaseSensitive:   false
+  # include 或格式识别用正则。
+  - Regex:           '.*'
+    # include 分类优先级，数字越小越靠前。
+    Priority:        3
+    # 同一分类中的排序优先级。
+    SortPriority:    0
+    # 匹配或排序时是否区分大小写。
+    CaseSensitive:   false
+# 识别“主头文件”的文件名正则。
+IncludeIsMainRegex: '([-_](test|unittest))?$'
+# 识别“主源文件”的文件名正则。
+IncludeIsMainSourceRegex: ''
+# 访问控制标签本身是否按普通成员缩进。
+IndentAccessModifiers: false
+# switch case 内部代码块是否额外缩进。
+IndentCaseBlocks: false
+# case 标签是否相对 switch 缩进。
+IndentCaseLabels: true
+# C++20 module export block 是否缩进。
+IndentExportBlock: true
+# extern block 的缩进策略。
+IndentExternBlock: AfterExternBlock
+# goto 标签是否缩进。
+IndentGotoLabels: true
+# 预处理指令的缩进策略。
+IndentPPDirectives: None
+# C++20 requires 子句是否缩进。
+IndentRequiresClause: true
+# 基础缩进宽度。
+IndentWidth:     2
+# 函数声明换行时，函数名是否额外缩进。
+IndentWrappedFunctionNames: false
+# 是否为单行 if/for/while 自动插入大括号。
+InsertBraces:    false
+# 是否在文件末尾自动插入换行。
+InsertNewlineAtEOF: false
+# 多行列表是否自动插入尾随逗号。
+InsertTrailingCommas: None
+# 整数面量是否自动插入分隔符。
+IntegerLiteralSeparator:
+  # 二进制整数字面量分隔符插入间隔。
+  Binary:          0
+  # 二进制整数字面量达到多少位才插入分隔符。
+  BinaryMinDigits: 0
+  # 十进制整数字面量分隔符插入间隔。
+  Decimal:         0
+  # 十进制整数字面量达到多少位才插入分隔符。
+  DecimalMinDigits: 0
+  # 十六进制整数字面量分隔符插入间隔。
+  Hex:             0
+  # 十六进制整数字面量达到多少位才插入分隔符。
+  HexMinDigits:    0
+# JavaScript 字符串引号风格。
+JavaScriptQuotes: Leave
+# JavaScript import 是否换行。
+JavaScriptWrapImports: true
+# 控制哪些位置的空行会被保留。
+KeepEmptyLines:
+  # 文件末尾空行是否保留。
+  AtEndOfFile:     false
+  # 代码块开头空行是否保留。
+  AtStartOfBlock:  false
+  # 文件开头空行是否保留。
+  AtStartOfFile:   true
+# 是否保留换页符。
+KeepFormFeed:    false
+# lambda 函数体缩进策略。
+LambdaBodyIndentation: Signature
+# 跟随已有文件换行风格，避免无意义的大面积换行差异。
+LineEnding:      DeriveLF
+# 标记宏块开始的正则。
+MacroBlockBegin: ''
+# 标记宏块结束的正则。
+MacroBlockEnd:   ''
+# 主头文件 include 使用双引号还是尖括号。
+MainIncludeChar: Quote
+# 最多连续保留多少个空行。
+MaxEmptyLinesToKeep: 1
+# namespace 内部是否缩进。
+NamespaceIndentation: None
+# Objective-C 协议列表参数打包策略。
+ObjCBinPackProtocolList: Never
+# Objective-C block 缩进宽度。
+ObjCBlockIndentWidth: 2
+# Objective-C 嵌套 block 参数前是否换行。
+ObjCBreakBeforeNestedBlockParam: true
+# Objective-C @property 后是否加空格。
+ObjCSpaceAfterProperty: false
+# Objective-C 协议列表前是否加空格。
+ObjCSpaceBeforeProtocolList: true
+# 构造函数初始化器是否打包到较少行。
+PackConstructorInitializers: NextLine
+# 赋值表达式换行惩罚，值越高越不愿换行。
+PenaltyBreakAssignment: 2
+# 函数调用第一个参数前换行惩罚。
+PenaltyBreakBeforeFirstCallParameter: 1
+# 成员访问操作符前换行惩罚。
+PenaltyBreakBeforeMemberAccess: 150
+# 注释换行惩罚。
+PenaltyBreakComment: 300
+# 第一个 << 前换行惩罚。
+PenaltyBreakFirstLessLess: 120
+# 左括号后换行惩罚。
+PenaltyBreakOpenParenthesis: 0
+# 作用域解析符 :: 附近换行惩罚。
+PenaltyBreakScopeResolution: 500
+# 字符串拆分换行惩罚。
+PenaltyBreakString: 1000
+# 模板声明换行惩罚。
+PenaltyBreakTemplateDeclaration: 10
+# 超过列宽的惩罚。
+PenaltyExcessCharacter: 1000000
+# 额外缩进空白的惩罚。
+PenaltyIndentedWhitespace: 0
+# 返回类型单独成行的惩罚。
+PenaltyReturnTypeOnItsOwnLine: 200
+# 指针星号靠类型侧：int* ptr。
+PointerAlignment: Left
+# 预处理指令缩进宽度。
+PPIndentWidth:   -1
+# const/volatile 等限定符的对齐策略。
+QualifierAlignment: Leave
+# 原始字符串中嵌入语言的格式化规则。
+RawStringFormats:
+  # 指定这段配置适用的语言，这里是 C++。
+  - Language:        Cpp
+    # 原始字符串分隔符列表。
+    Delimiters:
+      - cc
+      - CC
+      - cpp
+      - Cpp
+      - CPP
+      - 'c++'
+      - 'C++'
+    # 格式化后推荐使用的规范分隔符。
+    CanonicalDelimiter: ''
+    # 嵌入语言格式化基于哪套风格。
+    BasedOnStyle:    google
+  # 指定这段配置适用的语言，这里是 C++。
+  - Language:        TextProto
+    # 原始字符串分隔符列表。
+    Delimiters:
+      - pb
+      - PB
+      - proto
+      - PROTO
+    # 匹配这些外层函数时识别嵌入语言。
+    EnclosingFunctions:
+      - EqualsProto
+      - EquivToProto
+      - PARSE_PARTIAL_TEXT_PROTO
+      - PARSE_TEST_PROTO
+      - PARSE_TEXT_PROTO
+      - ParseTextOrDie
+      - ParseTextProtoOrDie
+      - ParseTestProto
+      - ParsePartialTestProto
+    # 格式化后推荐使用的规范分隔符。
+    CanonicalDelimiter: pb
+    # 嵌入语言格式化基于哪套风格。
+    BasedOnStyle:    google
+# 引用符号跟随 PointerAlignment：int& ref。
+ReferenceAlignment: Pointer
+# 是否自动重排过长注释。
+ReflowComments:  Always
+# LLVM 风格下是否移除可省略的大括号。
+RemoveBracesLLVM: false
+# 是否移除未包装行中的空行。
+RemoveEmptyLinesInUnwrappedLines: false
+# 是否移除可省略括号。
+RemoveParentheses: Leave
+# 是否移除可省略分号。
+RemoveSemicolon: false
+# C++20 requires 子句位置。
+RequiresClausePosition: OwnLine
+# requires expression 内部缩进策略。
+RequiresExpressionIndentation: OuterScope
+# 定义块之间是否自动插入或删除空行。
+SeparateDefinitionBlocks: Leave
+# 少于多少行的 namespace 可视为短 namespace。
+ShortNamespaceLines: 1
+# 是否跳过宏定义体的格式化。
+SkipMacroDefinitionBody: false
+# include 排序区分大小写，和 clang-format 默认行为保持明确。
+SortIncludes:    CaseSensitive
+# Java static import 排序策略。
+SortJavaStaticImport: Before
+# using 声明排序策略。
+SortUsingDeclarations: LexicographicNumeric
+# C 风格强转后是否加空格。
+SpaceAfterCStyleCast: false
+# 逻辑非 ! 后是否加空格。
+SpaceAfterLogicalNot: false
+# template 关键字后是否加空格。
+SpaceAfterTemplateKeyword: true
+# 指针限定符周围空格策略。
+SpaceAroundPointerQualifiers: Default
+# 赋值运算符前是否加空格。
+SpaceBeforeAssignmentOperators: true
+# case 冒号前是否加空格。
+SpaceBeforeCaseColon: false
+# C++11 花括号初始化前是否加空格。
+SpaceBeforeCpp11BracedList: false
+# 构造函数初始化列表冒号前是否加空格。
+SpaceBeforeCtorInitializerColon: true
+# 继承冒号前是否加空格。
+SpaceBeforeInheritanceColon: true
+# JSON 冒号前是否加空格。
+SpaceBeforeJsonColon: false
+# 括号前空格总体策略。
+SpaceBeforeParens: ControlStatements
+# 细粒度控制各种场景下括号前空格。
+SpaceBeforeParensOptions:
+  # 控制语句关键字后、左括号前是否加空格。
+  AfterControlStatements: true
+  # foreach 宏后、左括号前是否加空格。
+  AfterForeachMacros: true
+  # 函数定义名后、左括号前是否加空格。
+  AfterFunctionDefinitionName: false
+  # 函数声明名后、左括号前是否加空格。
+  AfterFunctionDeclarationName: false
+  # if 类宏后、左括号前是否加空格。
+  AfterIfMacros:   true
+  # 重载 operator 后、左括号前是否加空格。
+  AfterOverloadedOperator: false
+  # placement operator 后、左括号前是否加空格。
+  AfterPlacementOperator: true
+  # requires 子句中 requires 后是否加空格。
+  AfterRequiresInClause: false
+  # requires 表达式中 requires 后是否加空格。
+  AfterRequiresInExpression: false
+  # 非空括号前是否加空格。
+  BeforeNonEmptyParentheses: false
+# 范围 for 冒号前是否加空格。
+SpaceBeforeRangeBasedForLoopColon: true
+# 方括号前是否加空格。
+SpaceBeforeSquareBrackets: false
+# 空代码块中是否保留空格。
+SpaceInEmptyBlock: false
+# 代码和行尾注释之间至少几个空格。
+SpacesBeforeTrailingComments: 2
+# 模板尖括号内是否加空格。
+SpacesInAngles:  Never
+# 容器字面量内部是否加空格。
+SpacesInContainerLiterals: true
+# 行注释 // 后空格数量范围。
+SpacesInLineCommentPrefix:
+  # 允许或要求的最小空格数量。
+  Minimum:         1
+  # 允许或要求的最大空格数量，-1 通常表示不限制。
+  Maximum:         -1
+# 圆括号内部是否加空格。
+SpacesInParens:  Never
+# 细粒度控制圆括号内部空格。
+SpacesInParensOptions:
+  # 双层括号场景是否例外处理。
+  ExceptDoubleParentheses: false
+  # C 风格强转括号内部是否加空格。
+  InCStyleCasts:   false
+  # 条件语句括号内部是否加空格。
+  InConditionalStatements: false
+  # 空括号内部是否加空格。
+  InEmptyParentheses: false
+  # 其他未单独列出的括号场景。
+  Other:           false
+# 方括号内部是否加空格。
+SpacesInSquareBrackets: false
+# 按哪个语言标准解析格式，Auto 会自动推断。
+Standard:        Auto
+# 把这些宏识别为语句属性类宏。
+StatementAttributeLikeMacros:
+  - Q_EMIT
+# 把这些宏识别为完整语句宏。
+StatementMacros:
+  - Q_UNUSED
+  - QT_REQUIRE_VERSION
+# TableGen 专用：DAG 参数内部换行策略。
+TableGenBreakInsideDAGArg: DontBreak
+# tab 显示宽度。
+TabWidth:        8
+# 始终使用空格，不使用 tab。
+UseTab:          Never
+# Verilog 专用：实例端口之间是否换行。
+VerilogBreakBetweenInstancePorts: true
+# 这些宏内部空白敏感，格式化时应保守处理。
+WhitespaceSensitiveMacros:
+  - BOOST_PP_STRINGIZE
+  - CF_SWIFT_NAME
+  - NS_SWIFT_NAME
+  - PP_STRINGIZE
+  - STRINGIZE
+# namespace 体前后是否用空行包裹。
+WrapNamespaceBodyWithEmptyLines: Leave
+...
+

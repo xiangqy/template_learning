@@ -1,0 +1,14 @@
+{
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  "cmake.defaultConfigurePreset": "ninja-clang-debug",
+  "cmake.defaultBuildPreset": "build-ninja-clang-debug",
+  "cmake.defaultTestPreset": "test-ninja-clang-debug",
+  "cmake.statusbar.advanced": {
+    "build": true,
+    "configure": true,
+    "ctest": true,
+    "debug": true,
+    "launch": true
+  }
+}

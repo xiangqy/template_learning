@@ -5,7 +5,8 @@
 namespace template_learning {
 namespace cpp11 {
 
-template <typename T, std::size_t N> class StaticArray {
+template <typename T, std::size_t N>
+class StaticArray {
 public:
   std::size_t size() const { return N; }
 
@@ -17,5 +18,5 @@ private:
   T data_[N] = {};
 };
 
-} // namespace cpp11
-} // namespace template_learning
+}  // namespace cpp11
+}  // namespace template_learning

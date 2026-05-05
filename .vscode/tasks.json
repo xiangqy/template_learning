@@ -1,0 +1,80 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: Configure",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "ninja-clang-debug"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "CMake: Build",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "build-ninja-clang-debug"
+      ],
+      "dependsOn": "CMake: Configure",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "CMake: Configure Release",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "ninja-clang-release"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "CMake: Build Release",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "build-ninja-clang-release"
+      ],
+      "dependsOn": "CMake: Configure Release",
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "CTest: Run",
+      "type": "shell",
+      "command": "ctest",
+      "args": [
+        "--preset",
+        "test-ninja-clang-debug"
+      ],
+      "dependsOn": "CMake: Build",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "CTest: Run Release",
+      "type": "shell",
+      "command": "ctest",
+      "args": [
+        "--preset",
+        "test-ninja-clang-release"
+      ],
+      "dependsOn": "CMake: Build Release",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
