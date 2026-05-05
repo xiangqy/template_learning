@@ -1,0 +1,13 @@
+build/
+out/
+.vs/
+.vscode/.cmake/
+
+*.user
+*.suo
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.lib
+*.dll
